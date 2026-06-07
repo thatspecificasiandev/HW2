@@ -9,6 +9,7 @@
 #include "db_parser.h"
 #include "product_parser.h"
 #include "util.h"
+#include "mydatastore.h"
 
 using namespace std;
 struct ProdNameSorter {
@@ -17,6 +18,7 @@ struct ProdNameSorter {
     }
 };
 void displayProducts(vector<Product*>& hits);
+void displayCart(vector<Product*>& items);
 
 int main(int argc, char* argv[])
 {
@@ -29,7 +31,7 @@ int main(int argc, char* argv[])
      * Declare your derived DataStore object here replacing
      *  DataStore type to your derived type
      ****************/
-    DataStore ds;
+    MyDataStore ds;
 
 
 
@@ -99,10 +101,33 @@ int main(int argc, char* argv[])
                 }
                 done = true;
             }
-	    /* Add support for other commands here */
-
-
-
+            else if (cmd == "ADD") {
+                string username;
+                int index;
+                if (!(ss >> username >> index) || !ds.userExists(username)
+                    || index < 1 || index > (int)hits.size()) {
+                    cout << "Invalid request" << endl;
+                } else {
+                    ds.addToCart(username, hits[index - 1]);
+                }
+            }
+            else if (cmd == "VIEWCART") {
+                string username;
+                if (!(ss >> username) || !ds.userExists(username)) {
+                    cout << "Invalid username" << endl;
+                } else {
+                    vector<Product*> cart = ds.getCart(username);
+                    displayCart(cart);
+                }
+            }
+            else if (cmd == "BUYCART") {
+                string username;
+                if (!(ss >> username) || !ds.userExists(username)) {
+                    cout << "Invalid username" << endl;
+                } else {
+                    ds.buyCart(username);
+                }
+            }
 
             else {
                 cout << "Unknown command" << endl;
@@ -126,5 +151,20 @@ void displayProducts(vector<Product*>& hits)
         cout << (*it)->displayString() << endl;
         cout << endl;
         resultNo++;
+    }
+}
+
+void displayCart(vector<Product*>& items)
+{
+    int itemNo = 1;
+    if (items.begin() == items.end()) {
+        cout << "No results found!" << endl;
+        return;
+    }
+    for (vector<Product*>::iterator it = items.begin(); it != items.end(); ++it) {
+        cout << "Item " << setw(3) << itemNo << endl;
+        cout << (*it)->displayString() << endl;
+        cout << endl;
+        itemNo++;
     }
 }
