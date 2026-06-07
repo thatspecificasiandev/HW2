@@ -28,9 +28,9 @@ set<string> Clothing::keywords() const
 string Clothing::displayString() const
 {
     stringstream ss;
-    ss << name_ << "\n";
+    ss << name_ << "         \n";
     ss << "Size: " << size_ << " Brand: " << brand_ << "\n";
-    ss << fixed << setprecision(2) << price_ << " " << qty_ << " left.\n";
+    ss << fixed << setprecision(2) << price_ << " " << setw(2) << qty_ << " left.\n";
     return ss.str();
 }
 

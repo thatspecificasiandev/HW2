@@ -162,7 +162,7 @@ void displayCart(vector<Product*>& items)
         return;
     }
     for (vector<Product*>::iterator it = items.begin(); it != items.end(); ++it) {
-        cout << "Item " << setw(3) << itemNo << endl;
+        cout << "Item " << itemNo << endl;
         cout << (*it)->displayString() << endl;
         cout << endl;
         itemNo++;

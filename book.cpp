@@ -29,9 +29,9 @@ set<string> Book::keywords() const
 string Book::displayString() const
 {
     stringstream ss;
-    ss << name_ << "\n";
+    ss << name_ << "         \n";
     ss << "Author: " << author_ << " ISBN: " << isbn_ << "\n";
-    ss << fixed << setprecision(2) << price_ << " " << qty_ << " left.\n";
+    ss << fixed << setprecision(2) << price_ << " " << setw(2) << qty_ << " left.\n";
     return ss.str();
 }
 
